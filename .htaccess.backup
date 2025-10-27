@@ -1,0 +1,21 @@
+# Güvenlik - Config dosyasına erişimi engelle
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Güvenlik - Hassas dosyalara erişimi engelle
+<FilesMatch "\.(log|sql|bak|backup|old)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# URL Rewriting - Güzel URL'ler için
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # index.php olmadan URL'ler
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
