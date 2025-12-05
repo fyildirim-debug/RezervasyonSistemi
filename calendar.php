@@ -100,8 +100,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 .then(data => {
                     successCallback(data.events || []);
                 })
-                .catch(error => {
-                    console.error('Takvim yüklenirken hata:', error);
+                .catch((error) => {
+                    // Hata durumunda sessizce devam et - güvenlik için log yapılmıyor
                     failureCallback(error);
                 });
         },

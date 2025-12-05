@@ -503,7 +503,9 @@ function getDB() {
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         return $pdo;
     } catch (PDOException $e) {
-        die("Veritabanı bağlantı hatası: " . $e->getMessage());
+        // Güvenlik: Detaylı hata mesajı kullanıcıya gösterilmiyor
+        error_log("Veritabanı bağlantı hatası: " . $e->getMessage());
+        die("Sistem hatası oluştu. Lütfen yöneticiyle iletişime geçin.");
     }
 }
 
@@ -568,7 +570,8 @@ function logAction($action, $table_name = null, $record_id = null, $description 
             $_SERVER['HTTP_USER_AGENT'] ?? null
         ]);
     } catch (PDOException $e) {
-        error_log("Log hatası: " . $e->getMessage());
+        // Güvenlik: Detaylı hata mesajı loglanmıyor
+        error_log("Log kayıt hatası - ID: " . ($_SESSION['user_id'] ?? 'unknown'));
     }
 }
 

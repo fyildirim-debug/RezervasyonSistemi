@@ -430,8 +430,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 submitBtn.disabled = false;
             }
         })
-        .catch(error => {
-            console.error('Conflict check error:', error);
+        .catch(() => {
+            // Hata durumunda sessizce devam et - güvenlik için log yapılmıyor
             conflictCheck.classList.add('hidden');
             submitBtn.disabled = false;
         });
